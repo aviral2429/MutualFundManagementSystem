@@ -398,3 +398,36 @@ public class FundDAO {
             DatabaseUtil.closeResources(rs, stmt, null);
         }
     }
+
+    /**
+     * All asset management companies, for drop-downs
+     */
+    public List<Fund.Option> getAmcOptions() throws SQLException {
+        return loadOptions("SELECT amc_id, amc_name FROM asset_management_companies ORDER BY amc_name");
+    }
+
+    /**
+     * All fund categories, for drop-downs
+     */
+    public List<Fund.Option> getCategoryOptions() throws SQLException {
+        return loadOptions("SELECT category_id, category_name FROM fund_categories ORDER BY category_name");
+    }
+
+    private List<Fund.Option> loadOptions(String sql) throws SQLException {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        List<Fund.Option> options = new ArrayList<>();
+        try {
+            conn = DatabaseUtil.getConnection();
+            stmt = conn.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next()) {
+                options.add(new Fund.Option(rs.getInt(1), rs.getString(2)));
+            }
+            return options;
+        } finally {
+            DatabaseUtil.closeResources(rs, stmt, conn);
+        }
+    }
+}
