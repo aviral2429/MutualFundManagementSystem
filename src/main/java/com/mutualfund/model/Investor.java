@@ -3,223 +3,123 @@ package com.mutualfund.model;
 import java.util.Date;
 
 /**
- * Model class representing an Investment Transaction
+ * Model class representing an Investor (a customer holding mutual fund units)
  */
-public class Investment {
-    private int transactionId;
+public class Investor {
     private int investorId;
-    private int fundId;
-    private String transactionType;
-    private double amount;
-    private double units;
-    private double nav;
-    private Date transactionDate;
-    private String status;
-    private String paymentMode;
-    private String paymentReference;
-    private double transactionCharges;
-    private double gst;
-    private double totalAmount;
-    private int createdBy;
-    private Date createdAt;
+    private String firstName;
+    private String lastName;
+    private Date dateOfBirth;
+    private String gender;
+    private String panNumber;
+    private String aadharNumber;
+    private String email;
+    private String phone;
+    private String addressLine1;
+    private String addressLine2;
+    private String city;
+    private String state;
+    private String postalCode;
+    private String country;
+    private String occupation;
+    private double annualIncome;
+    private String riskProfile;
+    private String kycStatus;
+    private Date registeredDate;
+    private Date updatedAt;
+    private boolean isActive;
 
-    // Extra fields not directly in the database
-    private String investorName;
-    private String fundName;
-    private String fundType;
-    private String createdByUsername;
-
-    // Default constructor
-    public Investment() {
-        this.transactionDate = new Date();
-        this.createdAt = new Date();
-        this.status = "PENDING";
-        this.transactionCharges = 0;
-        this.gst = 0;
+    public Investor() {
+        this.country = "India";
+        this.riskProfile = "MODERATE";
+        this.kycStatus = "PENDING";
+        this.isActive = true;
+        this.registeredDate = new Date();
     }
 
-    // Constructor with essential fields
-    public Investment(int investorId, int fundId, String transactionType,
-                      double amount, double units, double nav,
-                      String paymentMode, String paymentReference) {
+    public Investor(String firstName, String lastName, Date dateOfBirth, String gender,
+                    String panNumber, String phone) {
         this();
-        this.investorId = investorId;
-        this.fundId = fundId;
-        this.transactionType = transactionType;
-        this.amount = amount;
-        this.units = units;
-        this.nav = nav;
-        this.paymentMode = paymentMode;
-        this.paymentReference = paymentReference;
-        this.totalAmount = amount + transactionCharges + gst;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.panNumber = panNumber;
+        this.phone = phone;
     }
 
-    // Getters and Setters
-    public int getTransactionId() {
-        return transactionId;
+    public String getFullName() {
+        return (firstName == null ? "" : firstName) + " " + (lastName == null ? "" : lastName);
     }
 
-    public void setTransactionId(int transactionId) {
-        this.transactionId = transactionId;
-    }
+    public int getInvestorId() { return investorId; }
+    public void setInvestorId(int investorId) { this.investorId = investorId; }
 
-    public int getInvestorId() {
-        return investorId;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public void setInvestorId(int investorId) {
-        this.investorId = investorId;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public int getFundId() {
-        return fundId;
-    }
+    public Date getDateOfBirth() { return dateOfBirth; }
+    public void setDateOfBirth(Date dateOfBirth) { this.dateOfBirth = dateOfBirth; }
 
-    public void setFundId(int fundId) {
-        this.fundId = fundId;
-    }
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
 
-    public String getTransactionType() {
-        return transactionType;
-    }
+    public String getPanNumber() { return panNumber; }
+    public void setPanNumber(String panNumber) { this.panNumber = panNumber; }
 
-    public void setTransactionType(String transactionType) {
-        this.transactionType = transactionType;
-    }
+    public String getAadharNumber() { return aadharNumber; }
+    public void setAadharNumber(String aadharNumber) { this.aadharNumber = aadharNumber; }
 
-    public double getAmount() {
-        return amount;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setAmount(double amount) {
-        this.amount = amount;
-        this.totalAmount = this.amount + this.transactionCharges + this.gst;
-    }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 
-    public double getUnits() {
-        return units;
-    }
+    public String getAddressLine1() { return addressLine1; }
+    public void setAddressLine1(String addressLine1) { this.addressLine1 = addressLine1; }
 
-    public void setUnits(double units) {
-        this.units = units;
-    }
+    public String getAddressLine2() { return addressLine2; }
+    public void setAddressLine2(String addressLine2) { this.addressLine2 = addressLine2; }
 
-    public double getNav() {
-        return nav;
-    }
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
 
-    public void setNav(double nav) {
-        this.nav = nav;
-    }
+    public String getState() { return state; }
+    public void setState(String state) { this.state = state; }
 
-    public Date getTransactionDate() {
-        return transactionDate;
-    }
+    public String getPostalCode() { return postalCode; }
+    public void setPostalCode(String postalCode) { this.postalCode = postalCode; }
 
-    public void setTransactionDate(Date transactionDate) {
-        this.transactionDate = transactionDate;
-    }
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
 
-    public String getStatus() {
-        return status;
-    }
+    public String getOccupation() { return occupation; }
+    public void setOccupation(String occupation) { this.occupation = occupation; }
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    public double getAnnualIncome() { return annualIncome; }
+    public void setAnnualIncome(double annualIncome) { this.annualIncome = annualIncome; }
 
-    public String getPaymentMode() {
-        return paymentMode;
-    }
+    public String getRiskProfile() { return riskProfile; }
+    public void setRiskProfile(String riskProfile) { this.riskProfile = riskProfile; }
 
-    public void setPaymentMode(String paymentMode) {
-        this.paymentMode = paymentMode;
-    }
+    public String getKycStatus() { return kycStatus; }
+    public void setKycStatus(String kycStatus) { this.kycStatus = kycStatus; }
 
-    public String getPaymentReference() {
-        return paymentReference;
-    }
+    public Date getRegisteredDate() { return registeredDate; }
+    public void setRegisteredDate(Date registeredDate) { this.registeredDate = registeredDate; }
 
-    public void setPaymentReference(String paymentReference) {
-        this.paymentReference = paymentReference;
-    }
+    public Date getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Date updatedAt) { this.updatedAt = updatedAt; }
 
-    public double getTransactionCharges() {
-        return transactionCharges;
-    }
-
-    public void setTransactionCharges(double transactionCharges) {
-        this.transactionCharges = transactionCharges;
-        this.totalAmount = this.amount + this.transactionCharges + this.gst;
-    }
-
-    public double getGst() {
-        return gst;
-    }
-
-    public void setGst(double gst) {
-        this.gst = gst;
-        this.totalAmount = this.amount + this.transactionCharges + this.gst;
-    }
-
-    public double getTotalAmount() {
-        return totalAmount;
-    }
-
-    public void setTotalAmount(double totalAmount) {
-        this.totalAmount = totalAmount;
-    }
-
-    public int getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(int createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public Date getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(Date createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public String getInvestorName() {
-        return investorName;
-    }
-
-    public void setInvestorName(String investorName) {
-        this.investorName = investorName;
-    }
-
-    public String getFundName() {
-        return fundName;
-    }
-
-    public void setFundName(String fundName) {
-        this.fundName = fundName;
-    }
-
-    public String getFundType() {
-        return fundType;
-    }
-
-    public void setFundType(String fundType) {
-        this.fundType = fundType;
-    }
-
-    public String getCreatedByUsername() {
-        return createdByUsername;
-    }
-
-    public void setCreatedByUsername(String createdByUsername) {
-        this.createdByUsername = createdByUsername;
-    }
+    public boolean isActive() { return isActive; }
+    public void setActive(boolean isActive) { this.isActive = isActive; }
 
     @Override
     public String toString() {
-        return "Transaction [" + transactionId + "] " + transactionType + " of " + amount;
+        return getFullName().trim() + " (" + panNumber + ")";
     }
 }
