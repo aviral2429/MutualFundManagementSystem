@@ -23,9 +23,11 @@ public class DatabaseUtil {
         if (connection == null || connection.isClosed()) {
             try {
                 ResourceBundle rb = ResourceBundle.getBundle(CONFIG_FILE);
-                String url = rb.getString("db.url");
-                String user = rb.getString("db.user");
-                String password = rb.getString("db.password");
+                // Environment variables override the properties file, so real
+                // credentials never need to be committed.
+                String url = envOr("MF_DB_URL", rb.getString("db.url"));
+                String user = envOr("MF_DB_USER", rb.getString("db.user"));
+                String password = envOr("MF_DB_PASSWORD", rb.getString("db.password"));
 
                 // Load MySQL JDBC Driver
                 Class.forName("com.mysql.cj.jdbc.Driver");
@@ -37,6 +39,11 @@ public class DatabaseUtil {
             }
         }
         return connection;
+    }
+
+    private static String envOr(String key, String fallback) {
+        String value = System.getenv(key);
+        return (value == null || value.isEmpty()) ? fallback : value;
     }
 
     /**
