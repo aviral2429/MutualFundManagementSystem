@@ -143,6 +143,7 @@ public class DashboardView extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 loadDashboardContent();
+                loadDashboardData();
             }
         });
         sidebarPanel.add(dashboardButton);
@@ -335,11 +336,9 @@ public class DashboardView extends JFrame {
         addInvestorButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Open add investor dialog
-                JOptionPane.showMessageDialog(DashboardView.this,
-                        "Add Investor functionality will be implemented here",
-                        "Add Investor",
-                        JOptionPane.INFORMATION_MESSAGE);
+                if (InvestorView.showInvestorDialog(DashboardView.this, null)) {
+                    loadDashboardData();
+                }
             }
         });
         actionsPanel.add(addInvestorButton);
@@ -350,11 +349,9 @@ public class DashboardView extends JFrame {
         newTransactionButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Open new transaction dialog
-                JOptionPane.showMessageDialog(DashboardView.this,
-                        "New Transaction functionality will be implemented here",
-                        "New Transaction",
-                        JOptionPane.INFORMATION_MESSAGE);
+                if (TransactionView.showNewTransactionDialog(DashboardView.this, currentUser)) {
+                    loadDashboardData();
+                }
             }
         });
         actionsPanel.add(newTransactionButton);
@@ -365,11 +362,7 @@ public class DashboardView extends JFrame {
         generateReportButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Open report generation dialog
-                JOptionPane.showMessageDialog(DashboardView.this,
-                        "Report Generation functionality will be implemented here",
-                        "Generate Report",
-                        JOptionPane.INFORMATION_MESSAGE);
+                openReportsView();
             }
         });
         actionsPanel.add(generateReportButton);
@@ -426,7 +419,8 @@ public class DashboardView extends JFrame {
             investorCountLabel.setText(String.valueOf(investors.size()));
 
             // Load transaction count for current month
-            List<Investment> monthlyTransactions = investmentController.getRecentInvestments(100);
+            List<Investment> monthlyTransactions = investmentController.getInvestmentsByDateRange(
+                    com.mutualfund.util.DateUtil.startOfMonth(), new java.util.Date());
             transactionCountLabel.setText(String.valueOf(monthlyTransactions.size()));
 
             // Calculate total assets under management
@@ -490,50 +484,45 @@ public class DashboardView extends JFrame {
      * Open the Funds view
      */
     private void openFundsView() {
-        JOptionPane.showMessageDialog(this,
-                "Funds View will be implemented here",
-                "Funds View",
-                JOptionPane.INFORMATION_MESSAGE);
+        showView(new FundView(currentUser));
     }
 
     /**
      * Open the Investors view
      */
     private void openInvestorsView() {
-        JOptionPane.showMessageDialog(this,
-                "Investors View will be implemented here",
-                "Investors View",
-                JOptionPane.INFORMATION_MESSAGE);
+        showView(new InvestorView(currentUser));
     }
 
     /**
      * Open the Transactions view
      */
     private void openTransactionsView() {
-        JOptionPane.showMessageDialog(this,
-                "Transactions View will be implemented here",
-                "Transactions View",
-                JOptionPane.INFORMATION_MESSAGE);
+        showView(new TransactionView(currentUser));
     }
 
     /**
      * Open the Reports view
      */
     private void openReportsView() {
-        JOptionPane.showMessageDialog(this,
-                "Reports View will be implemented here",
-                "Reports View",
-                JOptionPane.INFORMATION_MESSAGE);
+        showView(new ReportView(currentUser));
     }
 
     /**
      * Open the User Management view
      */
     private void openUserManagementView() {
-        JOptionPane.showMessageDialog(this,
-                "User Management View will be implemented here",
-                "User Management",
-                JOptionPane.INFORMATION_MESSAGE);
+        showView(new UserView(currentUser));
+    }
+
+    /**
+     * Replace the content area with another screen
+     */
+    private void showView(JPanel view) {
+        contentPanel.removeAll();
+        contentPanel.add(view, BorderLayout.CENTER);
+        contentPanel.revalidate();
+        contentPanel.repaint();
     }
 
     /**

@@ -233,7 +233,7 @@ public class LoginView extends JFrame {
      * @param password Password to hash
      * @return Hashed password
      */
-    private String hashPassword(String password) {
+    public static String hashPassword(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hash = md.digest(password.getBytes());
