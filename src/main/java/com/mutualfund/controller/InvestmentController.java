@@ -30,6 +30,16 @@ public class InvestmentController {
         // Validate investment data
         validateInvestment(investment);
 
+        // A redemption or switch-out cannot exceed the units currently held
+        if ("REDEMPTION".equals(investment.getTransactionType()) || "SWITCH_OUT".equals(investment.getTransactionType())) {
+            double held = investmentDAO.getUnitsHeld(investment.getInvestorId(), investment.getFundId());
+            if (investment.getUnits() > held + 1e-6) {
+                throw new IllegalArgumentException(String.format(
+                        "Cannot redeem %.4f units: investor holds only %.4f units of this fund",
+                        investment.getUnits(), held));
+            }
+        }
+
         // Add the investment to the database
         return investmentDAO.addInvestment(investment);
     }
@@ -115,6 +125,14 @@ public class InvestmentController {
      * @return List of recent investments
      * @throws SQLException if a database error occurs
      */
+    public List<Investment> getAllInvestments() throws SQLException {
+        return investmentDAO.getAllInvestments();
+    }
+
+    public double getUnitsHeld(int investorId, int fundId) throws SQLException {
+        return investmentDAO.getUnitsHeld(investorId, fundId);
+    }
+
     public List<Investment> getRecentInvestments(int limit) throws SQLException {
         if (limit <= 0) {
             throw new IllegalArgumentException("Limit must be greater than zero");
